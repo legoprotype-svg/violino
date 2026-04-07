@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symphony Studio Pro | Transcritor Orquestral</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.2.2/abcjs-basic-min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        Symphony Studio <span style="color: var(--accent-blue)">Pro</span>
+      </h1>
+      <div style="font-size: 12px; color: #64748b">
+        Versão 4.0 | Processamento de Grade Estendida
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="sidebar">
+        <h3>Configurações de Entrada</h3>
+
+        <div class="form-group">
+          <label>FONTE DE ÁUDIO (MP3/WAV)</label>
+          <input type="file" id="arquivo-audio" accept="audio/*" />
+          <audio
+            id="audio-player"
+            controls
+            style="width: 100%; margin-top: 15px; height: 35px"
+          ></audio>
+        </div>
+
+        <div class="form-group">
+          <label>TÍTULO DO PROJETO</label>
+          <input
+            type="text"
+            id="titulo"
+            value="<?php echo $titulo_padrao; ?>"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>CLASSIFICAÇÃO DO INSTRUMENTO</label>
+          <select id="seletor-instrumento">
+            <optgroup label="CORDAS">
+              <option value="clef=treble">Violino / Violão</option>
+              <option value="clef=alto">Viola Clássica</option>
+              <option value="clef=bass">Violoncelo / Contrabaixo</option>
+            </optgroup>
+            <optgroup label="MADEIRAS">
+              <option value="clef=treble">Flauta / Clarinete</option>
+              <option value="clef=bass">Fagote</option>
+            </optgroup>
+            <optgroup label="METAIS">
+              <option value="clef=treble">Trompete / Trompa</option>
+              <option value="clef=bass">Trombone / Tuba</option>
+            </optgroup>
+            <optgroup label="PERCUSSÃO">
+              <option value="clef=perc">Percussão / Bateria</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>NÍVEL DE EXECUÇÃO TÉCNICA</label>
+          <select id="seletor-nivel">
+            <option value="iniciante">Estágio 1 - Iniciante</option>
+            <option value="intermediario" selected>
+              Estágio 2 - Intermediário
+            </option>
+            <option value="avancado">Estágio 3 - Avançado</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-transcrever" class="btn-primary">
+          TRANSCREVER E ANALISAR ÁUDIO
+        </button>
+        <div id="status-indicator">Sistema em modo de espera...</div>
+
+        <div class="download-group">
+          <div class="btn-secondary" onclick="baixarPDF()">Exportar PDF</div>
+          <div class="btn-secondary" onclick="baixarImagem()">Exportar PNG</div>
+        </div>
+
+        <textarea id="notas" style="display: none">
+<?php echo $notas_padrao; ?></textarea
+        >
+      </div>
+
+      <div class="preview-area">
+        <div id="canvas-wrapper">
+          <div id="partitura-canvas"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
